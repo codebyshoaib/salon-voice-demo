@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rose Beauty Studio (demo)</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:#fbf5f2;color:#3a2a2a}
+header{padding:48px 20px;text-align:center;background:#f3e1db}
+h1{margin:0;font-size:2.4rem;letter-spacing:.02em} p.tag{margin:.5rem 0 0;font-style:italic}
+main{max-width:720px;margin:0 auto;padding:24px 20px}
+table{width:100%;border-collapse:collapse} td{padding:8px 4px;border-bottom:1px solid #e8d6cf} td:last-child{text-align:right}
+.note{background:#fff;border-left:4px solid #c98b7b;padding:12px 16px;margin:24px 0}
+footer{text-align:center;padding:24px;font-size:.85rem;color:#7a6262}
+</style></head><body>
+<header><h1>Rose Beauty Studio</h1><p class="tag">Ladies-only hair, nails and beauty · Leeds</p></header>
+<main>
+<div class="note"><strong>Book by voice:</strong> press the call button at the bottom right and talk to our assistant,
+just like phoning the salon. Allow your microphone when asked.</div>
+<h2>Prices</h2>
+<table>
+<tr><td>Cut and blow dry</td><td>£48</td></tr><tr><td>Blow dry</td><td>£30</td></tr>
+<tr><td>Root colour (patch test needed)</td><td>£60</td></tr><tr><td>Full head colour (patch test needed)</td><td>£85</td></tr>
+<tr><td>Balayage (patch test needed)</td><td>£140</td></tr><tr><td>Gel manicure</td><td>£30</td></tr>
+<tr><td>Gel pedicure</td><td>£38</td></tr><tr><td>Brow shape and tint</td><td>£22</td></tr>
+<tr><td>Lash lift and tint</td><td>£45</td></tr><tr><td>Full leg wax</td><td>£32</td></tr><tr><td>Facial, 60 min</td><td>£55</td></tr>
+</table>
+<h2>Opening hours</h2><p>Tuesday to Saturday 9:00–18:00, Thursday late till 20:00. Closed Sunday and Monday.</p>
+</main>
+<footer>Demo site — a fictional salon. Bookings go to a test calendar.</footer>
+<!-- Dograh Widget -->
+<script>
+  (function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = 'http://localhost:3010/embed/dograh-widget.js?token=PASTE_YOUR_EMBED_TOKEN&environment=local&apiEndpoint=http://localhost:8000';
+    // Details about this visitor, available in your prompts as
+    // {{initial_context.page_url}}. Edit these or add your own.
+    js.setAttribute('data-dograh-context', JSON.stringify({
+      page_url: window.location.href,
+      today: new Date().toISOString().slice(0, 10)
+    }));
+    js.async = true;
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'dograh-widget'));
+</script>
+</body></html>

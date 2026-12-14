@@ -1,0 +1,6 @@
+dograh/
+.venv/
+.beads/
+.claude/
+briefing/
+__pycache__/

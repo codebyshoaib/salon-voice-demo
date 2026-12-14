@@ -1,0 +1,33 @@
+# Local demo hardening: publish every port on localhost only (Docker ports bypass ufw).
+services:
+  postgres:
+    ports: !override
+      - "127.0.0.1:5433:5432" # host 5432 is taken by the system Postgres
+  redis:
+    ports: !override
+      - "127.0.0.1:6379:6379"
+  api:
+    image: dograhai/dograh-api:1.51.0 # the version this demo was tested on; latest may differ
+    environment:
+      # The backend PostHog client checks only for a key, not ENABLE_TELEMETRY.
+      POSTHOG_API_KEY: ""
+    ports: !override
+      - "127.0.0.1:8000:8000"
+  ui:
+    image: dograhai/dograh-ui:1.51.0
+    ports: !override
+      - "127.0.0.1:3010:3010"
+
+  # Free open-source TTS (Piper) and STT (faster-whisper) on CPU. Dograh reaches it at http://speaches:8000/v1.
+  speaches:
+    image: ghcr.io/speaches-ai/speaches:latest-cpu
+    ports:
+      - "127.0.0.1:8100:8000" # host 8000 is Dograh's API
+    volumes:
+      - speaches-models:/home/ubuntu/.cache/huggingface/hub
+    networks:
+      - app-network
+    restart: unless-stopped
+
+volumes:
+  speaches-models:
