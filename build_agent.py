@@ -111,7 +111,9 @@ TOOLS = [
         "name": "end_call",
         "description": "End the call after saying goodbye.",
         "category": "end_call",
-        "definition": {"type": "end_call", "config": {}},
+        # The model often calls end_call without words, so the tool speaks the goodbye itself.
+        "definition": {"type": "end_call", "config": {}, "messages": [
+            {"event": "start", "type": "text", "text": "Thanks for calling Rose Beauty Studio. Bye for now!"}]},
     },
 ]
 

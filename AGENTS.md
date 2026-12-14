@@ -26,7 +26,9 @@ known issues.
 
 1. **Text first:** `.venv/bin/python chat_test.py "caller line" "next line" ...`. It's fast and
    shows tool calls.
-2. **Then voice:** a human makes a browser call through `site/index.html`, served on port 8090.
+2. **Then voice:** a human makes a browser call through `site/index.html`, served on port 8090,
+   or run `demo/recorder/record.sh` for a scripted call plus a video. Watch the video and read the
+   transcript in Dograh; the scripted caller doesn't react to what the agent says.
 3. **Clean up:** both make real Cal.com bookings, so cancel the test bookings afterwards.
 4. **Check the prompt rules after any prompt change:**
    - It books only after a separate yes to the read-back of service, day, time and price.
@@ -36,8 +38,10 @@ known issues.
 
 ## Gotchas
 
-- **Tool start messages:** keep `"messages": []` on every tool. A start message mutes the caller
-  afterwards in 1.51.0.
+- **Tool start messages:** keep `"messages": []` on the diary tools. A start message mutes the
+  caller afterwards in 1.51.0. `end_call` is the exception: its message is the spoken goodbye.
+- **Don't tell the model to say "one moment" before a tool call:** it says that phrase and then
+  stops without giving the result.
 - **Cal.com:**
   - Slot lookups need `cal-api-version: 2024-09-04`; bookings need `2024-08-13`.
   - Booking start times are in UTC.

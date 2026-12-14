@@ -6,6 +6,10 @@ booking back and books it after you say yes. Everything runs on free tiers.
 
 Demo only: the prices are illustrative, there's one test calendar and no client data.
 
+**Watch it first:** [`demo/salon-demo-call.mp4`](demo/salon-demo-call.mp4) is a 2-minute booking call
+recorded on 14 Dec 2026, with no edits. The caller is simulated with a second Piper voice; the
+agent, the diary check and the booking are real. Download the file if GitHub doesn't play it.
+
 ## How it works
 
 ```
@@ -147,6 +151,11 @@ bookings** in Cal.com, so cancel them afterwards.
 that uses a WAV file as its microphone. It needs the `chrome-cdp` helper from Shoaib's setup, so
 skip it unless you have that.
 
+**Record a demo video:** `demo/recorder/record.sh` plays the caller lines in
+`demo/recorder/caller-lines.tsv` through a Chrome window. It waits for the agent to finish each
+reply, records both voices, renders `demo/salon-demo-call.mp4` and cancels the test booking.
+It needs ffmpeg and Chrome, and leaves the window alone for about 2 minutes.
+
 **Cases to try by voice.** Only the first has passed by voice so far.
 
 - [ ] Cut and blow dry, tomorrow afternoon
@@ -170,7 +179,13 @@ skip it unless you have that.
     version ([dograh#800](https://github.com/dograh-hq/dograh/issues/800)).
   - So call audio leaves your laptop.
 - **No "let me check" message on the diary tools:** in 1.51.0 a tool start message left the
-  caller muted afterwards. The agent says "One moment" in its own reply instead.
+  caller muted afterwards. Asking the model to say "One moment" itself made it stop after that
+  phrase without offering times, so it now goes straight to the times.
+- **The goodbye is a fixed line on the end-call tool:** the model kept hanging up without words.
+- **Dograh asks "are you still there?"** if the caller says nothing within 3 seconds of the
+  greeting. That's built into Dograh, separate from the 20-second silence limit.
+- **Speech to text mishears synthetic voices:** "cut and blow dry" came through as "carton blow
+  dry". The agent still picked the right service.
 - **Silence timeout is 20 seconds:** the default 10 s counted from the start of the greeting and
   hung up before the caller spoke.
 - **Gemini free tier is about 25 calls a day:**
@@ -198,6 +213,7 @@ skip it unless you have that.
 | `fake_mic_call.sh` | Automated voice call with a WAV file as the microphone |
 | `site/index.html` | The fictional salon's page with the call widget |
 | `dograh-setup/` | The Dograh override (version pin, localhost ports, Speaches) and the `.env` template |
+| `demo/` | The demo video and the script that records it |
 | `voice-samples/` | The voices we compared; Piper "jenny" is the one in use |
 
 Keys live in `dograh/.cal_key` and `dograh/.dograh_key`. The whole `dograh/` folder is git-ignored.
